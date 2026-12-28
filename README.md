@@ -1,4 +1,4 @@
-# Xgo Building Fault Inspector v1.0
+# Xgo Building Fault Inspector v1000.0
 
 Manual photo inspection and engineer report tool for construction — idea 5 from the 12 Claude Code use cases Joel picked (AI-driven engineering), built as an honest manual tool.
 
@@ -48,3 +48,38 @@ Suggested: US$19. Single-purpose app, separate from all other Xgo apps.
 ## Contribute
 
 Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
+
+## New specifications upgrade — v1000.0 (28 Dec 2026)
+
+Upgraded locally to the Xgo new specifications: version label **v1000.0** shown in the app, a left-hand scrolling icon rail (every button scrolls to the top, a section, or the help/limits section), phone-first responsive layout with no horizontal overflow at 390px, dark terminal professional design, and honest demo/starter limits stated in-app and here. This package stays separate and single-purpose.
+
+### How to use
+
+Open `index.html` in a browser (phone or desktop) — no build step.
+
+1. Fill in the inspection details (project, client, inspector, date, element, location).
+2. Upload a photo of the wall/slab, or use the built-in demo wall photo.
+3. Tap the photo where each fault is, choose type/severity, add size/location/notes, and add the marker.
+4. Check the summary and next steps, then generate the report to print/save as PDF or export JSON.
+
+### Honest limits
+
+Manual inspection only — no AI detection, no image analysis and no automatic diagnosis. Every fault is marked by a human, and a qualified engineer must verify findings before any repair, safety or cost decision. Not structural advice.
+
+### Local & privacy
+
+Local only: photos stay on this device, in this browser. Nothing is uploaded, sent or stored online; no account and no network calls.
+
+### Guide & promo
+
+Step-by-step guide picture: `guide.png`. Promo video: `promo.mp4`. Both are referenced for the GitHub package where they exist; they are not added by this local upgrade.
+
+### Tests
+
+Run `node test.js` (Node with jsdom available). All checks must pass with 0 JS errors before this package is called upgraded.
+
+### Permission rules & licence
+
+Ask first / open an issue before coding. Pull requests only, at least one approval, and moelzy merges. Publishing to GitHub/Gumroad needs moelzy's approval, in batches, with live links sent per section — do not push, delete, merge, or change visibility/licences without that approval.
+
+© Joel Garland / Xgo — All Rights Reserved. Do not copy, redistribute or use commercially without permission.

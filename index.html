@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Xgo Building Fault Inspector v1.0 — Manual Inspection &amp; Report</title>
+<title>Xgo Building Fault Inspector v1000.0 — Manual Inspection &amp; Report</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--ink:#16202b;--mut:#5b6b7a;--line:#dbe3ea;--acc:#0f766e;--acc2:#0e7490;--warn:#b45309;--bad:#b91c1c;--crit:#7f1d1d;--ok:#15803d}
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
@@ -37,11 +37,30 @@ table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;
 footer{max-width:760px;margin:0 auto;padding:0 12px 30px;color:var(--mut);font-size:12px}
 @media print{header,.no-print{display:none!important} main{max-width:none;padding:0} .card{border:1px solid #999;break-inside:avoid} body{background:#fff}}
 </style>
+<style id="xgo-spec-style">
+/* Xgo new specifications v1000.0 (28 Dec 2026): left icon rail, phone-first, no overflow */
+html{overflow-x:hidden}
+body{padding-left:56px !important}
+img,canvas,video,iframe,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 4px;overflow-y:auto;overflow-x:hidden;background:#070d18;border-right:1px solid #1e3a5f;box-sizing:border-box;scrollbar-width:thin}
+.xgo-rail button{flex:0 0 auto;width:42px;height:42px;border-radius:10px;border:1px solid #1e3a5f;background:#0b1626;color:#7dd3fc;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.xgo-rail button:hover,.xgo-rail button:focus-visible{background:#12325a;color:#fff;outline:2px solid #38bdf8;outline-offset:1px}
+.xgo-ver{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;background:#0b2a4a;color:#7dd3fc;border:1px solid #1e5a8a;font-size:12px;font-weight:700;letter-spacing:.04em}
+.xgo-spec-help{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;margin:18px auto;padding:16px 18px;background:#0b1220;color:#e2e8f0;border:1px solid #1e3a5f;border-radius:14px;line-height:1.55;font-size:15px;text-align:left}
+.xgo-spec-help h2{margin:0 0 8px;font-size:19px;color:#fff}
+.xgo-spec-help h3{margin:14px 0 6px;font-size:15px;color:#7dd3fc}
+.xgo-spec-help ol{margin:6px 0;padding-left:22px}
+.xgo-spec-help p{margin:6px 0}
+pre{overflow-x:auto;max-width:100%}
+.table-wrap{overflow-x:auto;max-width:100%}
+@media print{.xgo-rail,.xgo-spec-help{display:none !important}body{padding-left:0 !important}}
+</style>
 </head>
 <body>
 <header>
-  <h1>Xgo Building Fault Inspector</h1>
-  <p>v1.0 &middot; Manual photo inspection &amp; engineer report &middot; Local only</p>
+  <h1>Xgo Building Fault Inspector</h1><span class="xgo-ver">v1000.0</span>
+  <p>v1000.0 &middot; Manual photo inspection &amp; engineer report &middot; Local only</p>
 </header>
 <main>
   <div class="card notice" role="note">
@@ -147,7 +166,7 @@ footer{max-width:760px;margin:0 auto;padding:0 12px 30px;color:var(--mut);font-s
   </section>
 </main>
 <footer>
-  Xgo Building Fault Inspector v1.0 — manual inspection tool. No AI fault detection. Photos and notes stay on this device. Always have a qualified engineer verify findings. Suggested price: US$19.
+  Xgo Building Fault Inspector v1000.0 — manual inspection tool. No AI fault detection. Photos and notes stay on this device. Always have a qualified engineer verify findings. Suggested price: US$19.
 </footer>
 <script>
 "use strict";
@@ -207,7 +226,7 @@ function render(){
   $("nextSteps").innerHTML=steps.map(function(s){return "<li>"+escapeHtml(s)+"</li>"}).join("");
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function reportData(){return {app:"Xgo Building Fault Inspector v1.0",project:$("project").value.trim(),client:$("client").value.trim(),inspector:$("inspector").value.trim(),date:$("inspDate").value,element:$("element").value,location:$("location").value.trim(),siteNotes:$("siteNotes").value.trim(),markers:markers,summary:{total:markers.length,critical:markers.filter(function(m){return m.severity==="Critical"}).length,high:markers.filter(function(m){return m.severity==="High"}).length,types:Array.from(new Set(markers.map(function(m){return m.type})))},nextSteps:Array.prototype.map.call($("nextSteps").querySelectorAll("li"),function(li){return li.textContent}),generatedAt:new Date().toISOString(),disclaimer:"Manual inspection only — no AI detection. A qualified engineer must verify every finding."}}
+function reportData(){return {app:"Xgo Building Fault Inspector v1000.0",project:$("project").value.trim(),client:$("client").value.trim(),inspector:$("inspector").value.trim(),date:$("inspDate").value,element:$("element").value,location:$("location").value.trim(),siteNotes:$("siteNotes").value.trim(),markers:markers,summary:{total:markers.length,critical:markers.filter(function(m){return m.severity==="Critical"}).length,high:markers.filter(function(m){return m.severity==="High"}).length,types:Array.from(new Set(markers.map(function(m){return m.type})))},nextSteps:Array.prototype.map.call($("nextSteps").querySelectorAll("li"),function(li){return li.textContent}),generatedAt:new Date().toISOString(),disclaimer:"Manual inspection only — no AI detection. A qualified engineer must verify every finding."}}
 function generateReport(){
   var d=reportData();
   var rows=d.markers.length?d.markers.map(function(m){return "<tr><td>"+m.id+"</td><td>"+m.type+"</td><td>"+m.severity+"</td><td>"+escapeHtml(m.location||"—")+"</td><td>"+escapeHtml(m.size||"—")+"</td><td>"+escapeHtml(m.notes||"—")+"</td></tr>"}).join(""):'<tr><td colspan="6">No faults marked.</td></tr>';
@@ -252,5 +271,58 @@ window.__inspector={get markers(){return markers},addMarker:addMarker,setPending
 render();
 </script>
 <footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<nav class="xgo-rail" aria-label="Xgo Building Fault Inspector sections">
+  <button type="button" data-xgo-target="top" title="Top" aria-label="Scroll to top">⌂</button>
+  <button type="button" data-xgo-target="0" title="1 · Inspection details" aria-label="Go to section: 1 · Inspection details">▦</button>
+  <button type="button" data-xgo-target="1" title="2 · Photo — tap to place a marker" aria-label="Go to section: 2 · Photo — tap to place a marker">◉</button>
+  <button type="button" data-xgo-target="2" title="3 · Add a fault marker" aria-label="Go to section: 3 · Add a fault marker">☰</button>
+  <button type="button" data-xgo-target="3" title="4 · Summary &amp; next steps" aria-label="Go to section: 4 · Summary &amp; next steps">▤</button>
+  <button type="button" data-xgo-target="4" title="5 · Inspection report" aria-label="Go to section: 5 · Inspection report">⬢</button>
+  <button type="button" data-xgo-target="help" title="Help, limits and privacy" aria-label="Go to help, limits and privacy">?</button>
+</nav>
+<section class="xgo-spec-help" id="xgo-help" aria-label="Help, honest limits and privacy">
+  <h2>Xgo Building Fault Inspector <span class="xgo-ver">v1000.0</span></h2>
+  <p>Use the icon rail on the left to jump between sections on your phone — every button works. This is a separate, single-purpose Xgo package.</p>
+  <h3>How to use</h3>
+  <ol>
+    <li>Fill in the inspection details (project, client, inspector, date, element, location).</li>
+    <li>Upload a photo of the wall/slab, or use the built-in demo wall photo.</li>
+    <li>Tap the photo where each fault is, choose type/severity, add size/location/notes, and add the marker.</li>
+    <li>Check the summary and next steps, then generate the report to print/save as PDF or export JSON.</li>
+  </ol>
+  <h3>Honest limits</h3>
+  <p>Manual inspection only — no AI detection, no image analysis and no automatic diagnosis. Every fault is marked by a human, and a qualified engineer must verify findings before any repair, safety or cost decision. Not structural advice.</p>
+  <h3>Local &amp; privacy</h3>
+  <p>Local only: photos stay on this device, in this browser. Nothing is uploaded, sent or stored online; no account and no network calls.</p>
+  <p>© Joel Garland / Xgo — All Rights Reserved. Ask first / open an issue before coding; pull requests only, at least one approval, and moelzy merges.</p>
+</section>
+
+<script>
+/* Xgo v1000.0 left icon rail: every button scrolls to top, a section, or help */
+(function(){
+  function go(el){
+    if(!el){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}return;}
+    var panel=el.closest?el.closest('[id^="panel-"],[id^="tab-"]'):null;
+    if(panel){
+      var key=panel.id.replace(/^(panel|tab)-/,'');
+      var tab=document.querySelector('[data-tab="'+key+'"]')||document.getElementById('tab'+key.charAt(0).toUpperCase()+key.slice(1));
+      if(tab&&el.offsetParent===null){try{tab.click();}catch(e){}}
+    }
+    if(el.offsetParent===null){var vis=heads.filter(function(h){return h.offsetParent!==null;})[0];if(vis&&vis!==el)el=vis;}
+    try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){try{el.scrollIntoView();}catch(e2){}}
+  }
+  var heads=Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){return !h.closest('#xgo-help');});
+  document.querySelectorAll('.xgo-rail button[data-xgo-target]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-xgo-target');
+      if(t==='top'){go(null);}
+      else if(t==='help'){go(document.getElementById('xgo-help'));}
+      else{go(heads[parseInt(t,10)]||null);}
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
