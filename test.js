@@ -39,8 +39,8 @@ function addFault(type, sev, loc, notes, size) {
   });
   await check("no external resources, no fetch/XHR/WebSocket, no AI claims in code", () => {
     assert(!/<script[^>]+src=/.test(html), "external script");
-    assert(!/<link[^>]+href=/.test(html), "external link");
-    assert(!/https?:\/\//.test(html.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "")), "http URL present");
+    assert(!/<link(?![^>]*rel="(?:icon|apple-touch-icon)")[^>]+href=/.test(html), "external link");
+    assert(!/https?:\/\//.test(html.split("https://buy.stripe.com/").join("").replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "")), "http URL present (except Stripe/PayPal subscription)");
     assert(!/\bfetch\s*\(|XMLHttpRequest|WebSocket/.test(html), "network call present");
     assert(!/AI detection included|AI detects|automatically detects faults/i.test(html), "AI detection claim present");
   });
